@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1717933d29b687c25b31d6f4d19f190d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_1717933d29b687c25b31d6f4d19f190d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1717933d29b687c25b31d6f4d19f190d = L.map(
+                "map_1717933d29b687c25b31d6f4d19f190d",
+                {
+                    center: [24.974235634038266, 67.08074979435123],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_deb8134cc16edda862b7747c32aec3df = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri, HERE, Garmin, \u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_deb8134cc16edda862b7747c32aec3df.addTo(map_1717933d29b687c25b31d6f4d19f190d);
+        
+    
+        function geo_json_aef68c5326eafd3bac06ea9dd3a06b32_styler(feature) {
+            switch(feature.properties.GID_2) {
+                default:
+                    return {"color": "blue", "fillColor": "#3388ff", "fillOpacity": 0.15, "weight": 3};
+            }
+        }
+
+        function geo_json_aef68c5326eafd3bac06ea9dd3a06b32_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_aef68c5326eafd3bac06ea9dd3a06b32 = L.geoJson(null, {
+                onEachFeature: geo_json_aef68c5326eafd3bac06ea9dd3a06b32_onEachFeature,
+            
+                style: geo_json_aef68c5326eafd3bac06ea9dd3a06b32_styler,
+            ...{
+}
+        });
+
+        function geo_json_aef68c5326eafd3bac06ea9dd3a06b32_add (data) {
+            geo_json_aef68c5326eafd3bac06ea9dd3a06b32
+                .addData(data);
+        }
+            geo_json_aef68c5326eafd3bac06ea9dd3a06b32_add({"features": [{"geometry": {"coordinates": [[[[66.72013100000004, 24.94736100000017], [66.76183300000008, 24.986570000000142], [66.77037000000013, 24.990858000000003], [66.89492000000007, 25.03043200000002], [66.92093700000015, 25.036610000000167], [66.96041100000008, 25.063545000000147], [66.97540300000009, 25.073708000000124], [67.01924900000006, 25.13880900000015], [67.02667200000013, 25.15693500000009], [67.02754200000004, 25.202896000000123], [67.03508800000014, 25.21594200000004], [67.08181000000008, 25.247841000000108], [67.08754000000005, 25.252317000000062], [67.13163757400008, 25.257158280000056], [67.13735198900014, 25.262327194000193], [67.16412426300013, 25.32821231700018], [67.16777000000008, 25.335764000000154], [67.18333589500008, 25.45357728700003], [67.18379199900016, 25.455847000000176], [67.20948798300009, 25.504964935000146], [67.21804809500014, 25.51825904900005], [67.25186200000007, 25.537951000000135], [67.26601400000004, 25.551100000000076], [67.33595040100005, 25.63358162900016], [67.33602905400005, 25.633922577000135], [67.37059021100015, 25.646932601999993], [67.38900756900011, 25.65206718500002], [67.40103912300009, 25.638631820000114], [67.40515899600018, 25.626459122000142], [67.40064239400004, 25.41350364600015], [67.40035247800006, 25.404726029000187], [67.38646698000014, 25.360870362000185], [67.3723373410001, 25.33686828700013], [67.30820465, 25.279994965000128], [67.30326843400013, 25.27414512600012], [67.26815033000003, 25.19555664100011], [67.26910400300017, 25.188182830000073], [67.45317077600009, 25.10538673500014], [67.45942687900015, 25.099248885000122], [67.50169400000016, 24.965757000000053], [67.507225, 24.948065000000156], [67.57667043700008, 24.81951649299998], [67.57687378000008, 24.81684684700008], [67.5637510000002, 24.793091000000175], [67.5540920000002, 24.79340200000013], [67.52294200000017, 24.80908000000005], [67.516724001, 24.813601000000006], [67.49035399900004, 24.850863715000003], [67.48954000000015, 24.85335400000008], [67.43265500000007, 24.841616000000045], [67.4245872530002, 24.796542308000085], [67.42227183400018, 24.78996498000015], [67.39353798700012, 24.78654706100008], [67.38654327400019, 24.785715103000143], [67.3058850000001, 24.819555000000094], [67.29815700000017, 24.82359100000008], [67.20333900000003, 24.824194000000034], [67.19546500000007, 24.824072000000058], [67.17208099400005, 24.80263710100013], [67.17180633600009, 24.80263710100013], [67.19125366200012, 24.800693513000112], [67.19152832000015, 24.800693513000112], [67.18235778800005, 24.78930473400004], [67.18235778800005, 24.789026261000174], [67.1529159540001, 24.793470384000102], [67.15013885600018, 24.793470384000102], [67.12513732900004, 24.77708244400003], [67.1223602290001, 24.77708244400003], [67.08985900900018, 24.793193816000155], [67.08791351300016, 24.793193816000155], [67.08513641500008, 24.81347274899997], [67.08374786500008, 24.81347274899997], [67.07875061100015, 24.800693513000112], [67.07875061100015, 24.799583435999978], [67.10485839900008, 24.763471603000028], [67.10485839900008, 24.76180648800016], [67.08291600000013, 24.747639000000163], [67.08125300000017, 24.747639000000163], [67.02486400000015, 24.805695000000128], [67.02486400000015, 24.80597300000005], [66.98986100000013, 24.8143060000001], [66.98625200000015, 24.8143060000001], [66.98430600000006, 24.797916000000043], [66.98374900000016, 24.797916000000043], [66.97347300000007, 24.822081000000026], [66.97347300000007, 24.82430500000015], [66.98930400000006, 24.842636000000027], [66.98930400000006, 24.844305000000134], [66.96875000000011, 24.825972000000093], [66.96847500000007, 24.825972000000093], [66.98180400000018, 24.854305000000124], [66.98180400000018, 24.85486000000003], [66.96930700000019, 24.852362000000085], [66.9690250000001, 24.852362000000085], [66.96680500000008, 24.870138000000054], [66.96680500000008, 24.87041700000003], [66.91652700000014, 24.859030000000075], [66.91597000000007, 24.859030000000075], [66.91402400000015, 24.842941000000053], [66.91402400000015, 24.841806000000133], [66.9628140000001, 24.825972000000093], [66.96291400000001, 24.825972000000093], [66.95375100000001, 24.819862000000057], [66.95375100000001, 24.81958400000019], [66.98208600000004, 24.78486100000009], [66.98208600000004, 24.784586000000047], [66.91236100000003, 24.839861000000155], [66.91236100000003, 24.840139000000022], [66.85402700000003, 24.86097000000018], [66.85402700000003, 24.861252000000093], [66.82263900000015, 24.83819600000004], [66.82263900000015, 24.83791700000006], [66.75597400000004, 24.852083000000107], [66.75125100000008, 24.852083000000107], [66.66597000000013, 24.825138000000152], [66.665413, 24.825138000000152], [66.65819500000003, 24.854305000000124], [66.65819500000003, 24.855694000000085], [66.68458600000014, 24.880695000000117], [66.68458600000014, 24.8809720000001], [66.71986400000014, 24.885695000000112], [66.72013900000013, 24.885695000000112], [66.70652800000016, 24.887081000000023], [66.70652800000016, 24.889584000000184], [66.72625000000005, 24.92069400000014], [66.72625000000005, 24.920973000000117], [66.69403100000017, 24.88791700000013], [66.69403100000017, 24.887638000000095], [66.68792000000013, 24.90680700000007], [66.68763700000017, 24.90680700000007], [66.72013100000004, 24.94736100000017]]]], "type": "MultiPolygon"}, "properties": {"CC_2": "NA", "COUNTRY": "Pakistan", "ENGTYPE_2": "Division", "GID_0": "PAK", "GID_1": "PAK.8_1", "GID_2": "PAK.8.2_1", "HASC_2": "PK.SD.KR", "NAME_1": "Sindh", "NAME_2": "Karachi", "NL_NAME_1": "NA", "NL_NAME_2": "NA", "TYPE_2": "Division", "VARNAME_2": "NA"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_aef68c5326eafd3bac06ea9dd3a06b32.bindTooltip(
+                `<div>
+                     Karachi Division
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_aef68c5326eafd3bac06ea9dd3a06b32.addTo(map_1717933d29b687c25b31d6f4d19f190d);
+        
+    
+            map_1717933d29b687c25b31d6f4d19f190d.fitBounds(
+                [[24.747639000000163, 66.65819500000003], [25.65206718500002, 67.57687378000008]],
+                {}
+            );
+        
+    
+            var layer_control_b09b1022c4a989b9a9568b25d8bfe9df_layers = {
+                base_layers : {
+                    "https://server.arcgisonline.com/arcgis/rest/services/world_street_map/mapserver/tile/{z}/{y}/{x}" : tile_layer_deb8134cc16edda862b7747c32aec3df,
+                },
+                overlays :  {
+                    "Karachi Division Boundary" : geo_json_aef68c5326eafd3bac06ea9dd3a06b32,
+                },
+            };
+            let layer_control_b09b1022c4a989b9a9568b25d8bfe9df = L.control.layers(
+                layer_control_b09b1022c4a989b9a9568b25d8bfe9df_layers.base_layers,
+                layer_control_b09b1022c4a989b9a9568b25d8bfe9df_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_1717933d29b687c25b31d6f4d19f190d);
+
+        
+</script>
+</html>

@@ -1,0 +1,41 @@
+FLOODROUTE AI - EXPLAINABLE AI REPORT
+=======================================================
+
+Explained model (permutation): Hist Gradient Boosting
+Explained model (SHAP): Extra Trees (exact TreeExplainer)
+
+Permutation importance is computed on a spatial holdout sample
+(3000 m blocks, GroupShuffleSplit random_state=42) using the drop
+in PR-AUC when each feature is shuffled.
+
+SHAP uses the exact TreeExplainer on Extra Trees. Hist Gradient
+Boosting is not supported by the exact TreeExplainer, so it is
+explained with permutation importance only.
+
+Top permutation features:
+  Water_occurrence: 0.21516
+  Elevation_m: 0.17785
+  Rainfall_mm: 0.13451
+  Landcover_class_6: 0.01676
+  Landcover_class_7: 0.00644
+  Landcover_class_5: 0.00385
+  Landcover_class_4: 0.00135
+  Landcover_class_1: 0.00126
+
+Top SHAP features (Extra Trees):
+  Elevation_m: 0.14431
+  Rainfall_mm: 0.14271
+  Water_occurrence: 0.10048
+  Slope_degree: 0.06279
+  Landcover_class_0: 0.04117
+  Landcover_class_7: 0.01948
+  Landcover_class_6: 0.00653
+  Landcover_class_4: 0.00180
+
+Limitations:
+- Importance reflects association in the 2022 event-label sample,
+  not causation.
+- Permutation importance can be affected by correlated features.
+- SHAP values are local attributions that are aggregated here by
+  mean absolute value.
+- None of these explain live or future flood conditions.

@@ -1,0 +1,8 @@
+Threshold_percent,Flood_pixels_above_threshold,Flood_pixel_percentage
+0,8577,100.0
+1,8577,100.0
+5,8577,100.0
+10,8577,100.0
+25,4448,51.8596
+50,2363,27.5504
+75,1276,14.877

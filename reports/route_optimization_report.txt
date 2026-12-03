@@ -1,0 +1,46 @@
+FLOODROUTE AI - EMERGENCY ROUTE OPTIMIZATION
+=======================================================
+
+Graph source: data/processed/karachi_road_network.graphml
+Graph nodes: 190054
+Directed edges used: 449197
+Weakly connected components: 148
+Largest component nodes: 187312
+
+Objectives:
+- shortest: minimize road length (metres)
+- risk_weighted: minimize stored cost length * (1 + 5 * probability)
+
+High-risk length uses mean segment probability >= 0.2391,
+the same threshold as the existing road exposure classification.
+
+Requested points are snapped to the nearest node in the largest
+weakly connected component. Snap distance is reported for each point.
+
+This is not a live navigation service. Flood probabilities are
+2022 event-label model estimates. The risk cost is a distance
+penalty, not travel time or observed inundation depth.
+
+Jinnah International Airport -> Keamari
+Status: no_path
+No directed path connects the snapped points in the stored road graph.
+
+North Nazimabad -> Korangi
+Status: no_path
+No directed path connects the snapped points in the stored road graph.
+
+Gulshan-e-Iqbal -> Clifton
+Status: ok
+Snap distance (m): origin 10.3, destination 22.2
+shortest: length 15828.2 m; risk-weighted cost 26454.0; length-weighted mean probability 0.1343; high-risk length share 0.1919
+risk_weighted: length 15964.5 m; risk-weighted cost 25841.3; length-weighted mean probability 0.1237; high-risk length share 0.1670
+Extra length on risk-weighted path: 136.3 m
+Shortest minus risk-weighted mean probability: 0.0105
+
+Saddar -> Malir
+Status: ok
+Snap distance (m): origin 56.1, destination 6115.8
+shortest: length 14518.5 m; risk-weighted cost 25696.2; length-weighted mean probability 0.1540; high-risk length share 0.1732
+risk_weighted: length 14830.6 m; risk-weighted cost 25414.3; length-weighted mean probability 0.1427; high-risk length share 0.1559
+Extra length on risk-weighted path: 312.0 m
+Shortest minus risk-weighted mean probability: 0.0112

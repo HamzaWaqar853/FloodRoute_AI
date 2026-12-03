@@ -1,0 +1,19 @@
+FLOODROUTE AI - ROAD FLOOD EXPOSURE REPORT
+=======================================================
+
+Cached road ways: 52264
+Available OSM nodes: 203000
+Valid road segments: 242829
+Missing-node segments: 0
+Outside-boundary segments: 7849
+No-valid-probability segments: 7024
+
+Risk category counts:
+Very Low: 21054
+Low: 50592
+Medium: 91270
+High: 79913
+
+Important limitations:
+Flood probabilities represent model estimates associated with 2022 event labels, not future flood forecasts.
+Risk-weighted cost is a heuristic distance penalty, not actual travel time or live traffic.

@@ -1,0 +1,22 @@
+
+FLOODROUTE AI - VISUAL QUALITY CHECK
+
+CRS: EPSG:32642
+
+Boundary pixels: 354638
+Flood pixels: 2539
+No-flood pixels: 143567
+Unobserved pixels inside boundary: 208532
+
+Observed coverage: 41.20%
+Flood percentage: 1.74%
+
+Generated maps:
+1. karachi_flood_event_labels.png
+2. karachi_flood_data_coverage.png
+3. karachi_flood_frequency.png
+
+Note:
+Unobserved pixels are not classified as no-flood.
+Flood labels represent detection at least once
+during the available observation period.

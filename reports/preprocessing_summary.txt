@@ -1,0 +1,17 @@
+FLOODROUTE AI - PREPROCESSING SUMMARY
+-------------------------------------
+Study area: Karachi Division
+CRS: EPSG:32642
+Resolution: 100 metres
+Valid pixels: 333445
+Sample size: 100000
+Features:
+- VV_dB
+- VH_dB
+- Rainfall_mm
+- Elevation_m
+- Slope_degree
+- Landcover_class
+- Water_occurrence
+
+No historical flood target labels were created.

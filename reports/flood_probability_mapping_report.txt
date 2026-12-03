@@ -1,0 +1,54 @@
+
+FLOODROUTE AI - FLOOD PROBABILITY MAPPING REPORT
+
+Model: Hist Gradient Boosting
+
+Target:
+Probability of the 2022 flood-event label.
+
+Predictors:
+Rainfall, Elevation, Slope, Landcover, Water occurrence.
+
+Sentinel-1 VV/VH:
+Excluded from predictors.
+
+Grid:
+929 x 998
+
+CRS:
+EPSG:32642
+
+Valid prediction pixels:
+333725
+
+Probability statistics:
+Minimum: 0.002056
+Mean: 0.190844
+Median: 0.153470
+Maximum: 0.992890
+
+Relative probability quartile thresholds:
+Q25: 0.078989
+Q50: 0.153470
+Q75: 0.239051
+
+Relative risk classes:
+1 = Relatively lower
+2 = Lower-middle
+3 = Upper-middle
+4 = Relatively higher
+255 = No valid prediction
+
+IMPORTANT:
+These classes are relative to this prediction map.
+They are not calibrated absolute flood-risk categories.
+Predictions outside observed label coverage are spatial extrapolations.
+This is not a live or future flood forecast.
+
+Output rasters:
+d:\FLOODROUTE_AI\data\processed\karachi_flood_probability_2022.tif
+d:\FLOODROUTE_AI\data\processed\karachi_relative_flood_risk_2022.tif
+
+Output maps:
+d:\FLOODROUTE_AI\outputs\maps\karachi_flood_probability_map.png
+d:\FLOODROUTE_AI\outputs\maps\karachi_relative_flood_risk_map.png

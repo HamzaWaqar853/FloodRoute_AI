@@ -1,0 +1,6 @@
+Dataset,Images,Statistics
+Sentinel-1,27,"{'VH_max': 7.499376363080965, 'VH_mean': -16.7978180473328, 'VH_min': -30.492685898083973, 'VV_max': 13.745863294859568, 'VV_mean': -9.61153216683865, 'VV_min': -23.723496143972355}"
+CHIRPS Rainfall,62,"{'rainfall_total_mm_max': 562.4985589981079, 'rainfall_total_mm_mean': 503.7682974213972, 'rainfall_total_mm_min': 435.5306549668312}"
+SRTM DEM and Slope,1,"{'elevation_max': 536, 'elevation_mean': 111.02759527384084, 'elevation_min': -15, 'slope_max': 54.06152182654849, 'slope_mean': 2.6262678648583275, 'slope_min': 0}"
+Dynamic World,28,"{'landcover_class': {'0': 5262.525490196082, '1': 4992.615686274513, '2': 906.7686274509803, '3': 283.1490196078431, '4': 4709.196078431374, '5': 7200.415686274512, '6': 19544.631372548964, '7': 122812.89803921517, '8': 407.86274509803917}}"
+JRC Surface Water,1,"{'occurrence_max': 100, 'occurrence_mean': 65.59620852599751, 'occurrence_min': 0}"

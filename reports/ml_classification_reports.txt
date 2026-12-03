@@ -1,0 +1,84 @@
+FLOODROUTE AI - MACHINE LEARNING RESULTS
+
+Target: Flood detected at least once in available masks.
+Class 0 means flood was not detected in available observations; it is not independently verified absence of flooding.
+
+Predictors: Rainfall, Elevation, Slope, Landcover, Water occurrence.
+Sentinel-1 VV and VH excluded to reduce circular validation risk.
+Validation: geographically separated 3000m spatial blocks.
+
+Training samples: 108754
+Testing samples: 28515
+
+Extra Trees tuning parameters: {'n_estimators': 100, 'max_features': 0.8, 'min_samples_leaf': 2}
+Internal validation PR-AUC: 0.49012
+
+MODEL COMPARISON
+                 Model  Accuracy  Precision   Recall  F1_Score   PR_AUC  ROC_AUC
+Hist Gradient Boosting  0.937156   0.135676 0.565315  0.218832 0.226375 0.853206
+           Extra Trees  0.980396   0.261411 0.141892  0.183942 0.162753 0.784447
+         Random Forest  0.977731   0.233983 0.189189  0.209215 0.158713 0.801081
+   Logistic Regression  0.831457   0.051972 0.569820  0.095256 0.070837 0.715284
+============================================================
+Logistic Regression
+============================================================
+              precision    recall  f1-score   support
+
+    No Flood       0.99      0.84      0.91     28071
+       Flood       0.05      0.57      0.10       444
+
+    accuracy                           0.83     28515
+   macro avg       0.52      0.70      0.50     28515
+weighted avg       0.98      0.83      0.89     28515
+
+Confusion Matrix:
+[[23456  4615]
+ [  191   253]]
+
+============================================================
+Random Forest
+============================================================
+              precision    recall  f1-score   support
+
+    No Flood       0.99      0.99      0.99     28071
+       Flood       0.23      0.19      0.21       444
+
+    accuracy                           0.98     28515
+   macro avg       0.61      0.59      0.60     28515
+weighted avg       0.98      0.98      0.98     28515
+
+Confusion Matrix:
+[[27796   275]
+ [  360    84]]
+
+============================================================
+Extra Trees
+============================================================
+              precision    recall  f1-score   support
+
+    No Flood       0.99      0.99      0.99     28071
+       Flood       0.26      0.14      0.18       444
+
+    accuracy                           0.98     28515
+   macro avg       0.62      0.57      0.59     28515
+weighted avg       0.98      0.98      0.98     28515
+
+Confusion Matrix:
+[[27893   178]
+ [  381    63]]
+
+============================================================
+Hist Gradient Boosting
+============================================================
+              precision    recall  f1-score   support
+
+    No Flood       0.99      0.94      0.97     28071
+       Flood       0.14      0.57      0.22       444
+
+    accuracy                           0.94     28515
+   macro avg       0.56      0.75      0.59     28515
+weighted avg       0.98      0.94      0.96     28515
+
+Confusion Matrix:
+[[26472  1599]
+ [  193   251]]

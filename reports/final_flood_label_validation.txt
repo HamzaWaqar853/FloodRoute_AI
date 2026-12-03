@@ -1,0 +1,27 @@
+
+FLOODROUTE AI - FINAL EVENT LABEL VALIDATION
+
+Target CRS: EPSG:32642
+Grid dimensions: 929 x 998
+
+Boundary pixels: 354638
+Files processed: 11
+Files with errors: 0
+
+Observed pixels: 146106
+Unobserved pixels: 781036
+Boundary coverage: 41.20%
+
+Flood pixels (1): 2539
+No-flood pixels (0): 143567
+Flood percentage among observed pixels: 1.74%
+
+Pixels observed in both classes: 2027
+
+Label rule:
+1 = Flood detected in at least one valid observation
+0 = Observed, but flood never detected
+255 = No valid observation
+
+Resampling: Nearest neighbour
+Source: TU Wien Pakistan 2022 flood masks

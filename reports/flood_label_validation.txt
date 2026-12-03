@@ -1,0 +1,9 @@
+FLOOD LABEL VALIDATION
+======================
+Boundary pixels: 354638
+Valid pixels: 8577
+Coverage: 2.42%
+No flood: 0
+Flood: 8577
+Threshold: frequency > 0 percent
+Labels are provisional, not independently verified.

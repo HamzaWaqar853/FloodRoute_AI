@@ -1,0 +1,7 @@
+scenario_id,origin,destination,status,message,objective,length_m,risk_weighted_cost_m,length_weighted_mean_probability,high_risk_length_m,high_risk_length_share,origin_snap_m,destination_snap_m
+airport_to_keamari,Jinnah International Airport,Keamari,no_path,No directed path connects the snapped points in the stored road graph.,,,,,,,,
+north_nazimabad_to_korangi,North Nazimabad,Korangi,no_path,No directed path connects the snapped points in the stored road graph.,,,,,,,,
+gulshan_to_clifton,Gulshan-e-Iqbal,Clifton,ok,,shortest,15828.181258967274,26454.02437241537,0.13426486517429972,3037.5196518522057,0.1919057914585944,10.314344298922556,22.206728437094693
+gulshan_to_clifton,Gulshan-e-Iqbal,Clifton,ok,,risk_weighted,15964.519406273084,25841.33723278989,0.12373460891827144,2665.828317337761,0.1669845643014003,10.314344298922556,22.206728437094693
+saddar_to_malir,Saddar,Malir,ok,,shortest,14518.53657550037,25696.19156838875,0.153977708906976,2514.8205357363872,0.17321446432694032,56.072003289140724,6115.77898042516
+saddar_to_malir,Saddar,Malir,ok,,risk_weighted,14830.566812027602,25414.313862707837,0.14272882735805925,2312.376074028949,0.1559196019503186,56.072003289140724,6115.77898042516
