@@ -1,0 +1,12 @@
+# Auto detect text files and normalize line endings
+* text=auto
+
+# Large binary files
+*.tif binary
+*.tiff binary
+*.gpkg binary
+*.graphml binary
+*.joblib binary
+*.pptx binary
+*.pdf binary
+*.png binary
